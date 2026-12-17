@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="AI 工具箱 - 发现优质 AI 工具，使用现成的 AI 技能提示词，内置本地效率工具，一站式提升生产力。" />
+<title>AI 工具箱 | 发现工具 · 即用技能 · 效率工具</title>
+<style>
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #f2f4fb;
+  --text: #1b2138;
+  --muted: #6b7280;
+  --border: #e8ebf4;
+  --primary: #5b5bd6;
+  --primary-2: #8b5cf6;
+  --primary-soft: #eef0ff;
+  --danger: #ef4444;
+  --success: #16a34a;
+  --gold: #f59e0b;
+  --shadow-sm: 0 1px 3px rgba(27, 33, 56, .06);
+  --shadow-md: 0 8px 26px rgba(27, 33, 56, .09);
+  --shadow-lg: 0 24px 60px rgba(27, 33, 56, .20);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  --bg: #0e1120;
+  --surface: #171b2e;
+  --surface-2: #20263e;
+  --text: #e9ecff;
+  --muted: #9ba4c4;
+  --border: #2b3150;
+  --primary: #8b8bf5;
+  --primary-2: #b07cff;
+  --primary-soft: #262b4e;
+  --danger: #f87171;
+  --success: #4ade80;
+  --gold: #fbbf24;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .3);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; transition: background .25s, color .25s;
+}
+a { color: inherit; }
+button, input, textarea, select { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- 顶部导航 ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.brand-logo {
+  width: 38px; height: 38px; display: grid; place-items: center; font-size: 20px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: var(--shadow-sm);
+}
+.brand-name { font-size: 18px; font-weight: 800; letter-spacing: .3px; }
+.brand-name em { font-style: normal; background: linear-gradient(135deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; transition: color .2s; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); display: grid; place-items: center; font-size: 17px; transition: .2s;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+
+/* ---------- 按钮 ---------- */
+.btn {
+  border: none; border-radius: 11px; padding: 10px 18px; font-size: 14px; font-weight: 600;
+  transition: transform .15s, box-shadow .2s, background .2s, border-color .2s; white-space: nowrap;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 4px 14px rgba(99, 102, 241, .3); }
+.btn-primary:hover { box-shadow: 0 7px 20px rgba(99, 102, 241, .42); }
+.btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); background: var(--primary-soft); }
+.btn-ghost { background: var(--surface-2); color: var(--muted); }
+.btn-ghost:hover { color: var(--primary); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 8px 14px; font-size: 13px; }
+.btn-block { width: 100%; }
+
+/* ---------- 首屏 ---------- */
+.hero {
+  position: relative; overflow: hidden; padding: 74px 0 52px;
+  background:
+    radial-gradient(60% 120% at 15% -10%, rgba(99,102,241,.16), transparent 60%),
+    radial-gradient(45% 100% at 85% 0%, rgba(139,92,246,.14), transparent 60%),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner { text-align: center; position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+  color: var(--primary); background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+}
+.hero-title { font-size: clamp(30px, 5vw, 48px); font-weight: 900; line-height: 1.18; letter-spacing: -.8px; }
+.gradient-text { background: linear-gradient(135deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { margin: 16px auto 28px; max-width: 620px; color: var(--muted); font-size: 16px; }
+.search-box { position: relative; max-width: 620px; margin: 0 auto; }
+.search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search-box input {
+  width: 100%; padding: 16px 20px 16px 50px; font-size: 16px; border: 1px solid var(--border);
+  border-radius: 14px; outline: none; background: var(--surface); color: var(--text); box-shadow: var(--shadow-md);
+  transition: border-color .2s, box-shadow .2s;
+}
+.search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent), var(--shadow-md); }
+.search-kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; background: var(--surface-2); }
+.hot-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.hot-tags button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; transition: .2s;
+}
+.hot-tags button:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+.hero-stats { display: flex; justify-content: center; gap: 56px; margin-top: 42px; }
+.stat { display: flex; flex-direction: column; align-items: center; }
+.stat strong { font-size: 28px; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: .5px; }
+
+/* ---------- 通用区块 ---------- */
+.section { padding: 46px 0 8px; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.section-kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--primary); text-transform: uppercase; }
+.section-title { font-size: 24px; font-weight: 850; line-height: 1.3; }
+.section-desc { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.count-badge { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; vertical-align: middle; }
+.view-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.view-filters button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; transition: .2s;
+}
+.view-filters button:hover, .view-filters button.active { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+
+/* ---------- 分类胶囊 ---------- */
+.category-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.pill {
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: .2s;
+}
+.pill:hover { transform: translateY(-2px); border-color: var(--primary); color: var(--primary); }
+.pill.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: 0 4px 14px rgba(99,102,241,.25); }
+
+/* ---------- 工具卡片 ---------- */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 18px; }
+.tool-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; min-height: 196px;
+  box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+.tool-card-top { display: flex; gap: 13px; align-items: flex-start; }
+.tool-icon { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; font-size: 23px; border-radius: 13px; background: var(--surface-2); }
+.tool-card-title { font-size: 16px; font-weight: 750; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.tool-recommend { font-size: 10px; font-weight: 700; color: var(--gold); background: color-mix(in srgb, var(--gold) 15%, transparent); border-radius: 6px; padding: 2px 6px; }
+.tool-new { font-size: 10px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border-radius: 6px; padding: 2px 6px; }
+.tool-card-cat { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tool-card-desc { font-size: 13px; color: var(--muted); margin: 14px 0 18px; flex: 1; }
+.tool-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); padding-top: 13px; }
+.btn-visit { color: var(--primary); font-size: 13px; font-weight: 700; text-decoration: none; }
+.btn-visit:hover { text-decoration: underline; }
+.card-action-group { display: flex; gap: 6px; }
+.mini-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); display: grid; place-items: center; font-size: 14px; transition: .2s;
+}
+.mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+.mini-btn.on { color: var(--gold); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); background: var(--surface); }
+.empty-state p:first-child { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.empty-state .btn { margin-top: 18px; }
+
+/* ---------- AI 技能 ---------- */
+.skills-section { margin-top: 22px; padding-top: 42px; border-top: 1px solid var(--border); }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 18px; }
+.skill-card {
+  position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+.skill-card::after { content: ""; position: absolute; width: 120px; height: 120px; right: -50px; top: -60px; border-radius: 50%; background: var(--primary-soft); opacity: .6; }
+.skill-icon { width: 46px; height: 46px; display: grid; place-items: center; font-size: 24px; border-radius: 13px; background: var(--primary-soft); margin-bottom: 14px; position: relative; z-index: 1; }
+.skill-title { font-size: 16px; font-weight: 750; position: relative; z-index: 1; }
+.skill-desc { color: var(--muted); font-size: 13px; margin: 8px 0 16px; min-height: 42px; position: relative; z-index: 1; }
+.skill-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.skill-tags span { font-size: 11px; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 6px; }
+.skill-use { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: .2s; }
+.skill-use:hover { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border-color: transparent; }
+
+/* ---------- 效率工具箱 ---------- */
+.utils-section { margin-top: 22px; padding-top: 42px; border-top: 1px solid var(--border); }
+.toolbox {
+  display: grid; grid-template-columns: 190px 1fr; gap: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+}
+.toolbox-tabs { display: flex; flex-direction: column; gap: 6px; }
+.toolbox-tabs button {
+  text-align: left; border: none; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600;
+  padding: 11px 14px; border-radius: 10px; transition: .2s;
+}
+.toolbox-tabs button:hover { background: var(--surface-2); color: var(--text); }
+.toolbox-tabs button.active { background: var(--primary-soft); color: var(--primary); }
+.toolbox-panel { min-width: 0; border-left: 1px solid var(--border); padding-left: 22px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.panel-title { font-size: 17px; font-weight: 750; }
+.panel-hint { font-size: 12px; color: var(--muted); }
+.tool-textarea {
+  width: 100%; min-height: 170px; resize: vertical; padding: 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text); outline: none; line-height: 1.7; font-size: 14px;
+}
+.tool-textarea:focus { border-color: var(--primary); }
+.tool-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tool-result {
+  margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2);
+  border: 1px solid var(--border); font-size: 13px; min-height: 46px; white-space: pre-wrap; word-break: break-word;
+}
+.tool-result.error { color: var(--danger); }
+.stat-strip { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.stat-strip b { color: var(--primary); font-size: 15px; }
+.opt-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.opt-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.field-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.field-inline input[type="text"], .field-inline input[type="number"], .field-inline input[type="datetime-local"], .field-inline select {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 9px 12px; outline: none;
+}
+.field-inline input:focus, .field-inline select:focus { border-color: var(--primary); }
+.pwd-output { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 22px; letter-spacing: 2px; word-break: break-all; }
+.pwd-strength { height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin-top: 10px; }
+.pwd-strength i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .3s, background .3s; }
+.clock-face { font-size: 56px; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: 2px; text-align: center; padding: 12px 0; color: var(--primary); }
+
+/* ---------- 收藏区 ---------- */
+.favorites-section { margin-top: 22px; padding-top: 42px; border-top: 1px solid var(--border); }
+
+/* ---------- 弹窗 ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+  background: rgba(15, 18, 36, .55); backdrop-filter: blur(4px); overflow-y: auto;
+}
+.modal {
+  width: 100%; max-width: 500px; max-height: calc(100vh - 40px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg); padding: 24px;
+}
+.modal-wide { max-width: 860px; }
+.modal-sm { max-width: 400px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.modal-head h3 { font-size: 19px; font-weight: 800; }
+.modal-close { width: 32px; height: 32px; border: none; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 15px; }
+.modal-close:hover { color: var(--danger); }
+.modal-body { color: var(--muted); font-size: 14px; }
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+.form-row label .req { color: var(--danger); }
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); color: var(--text); outline: none; font-size: 14px; resize: vertical;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--primary); }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.form-err { color: var(--danger); font-size: 13px; margin-top: 8px; }
+.skill-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.skill-modal-grid h4 { font-size: 14px; margin-bottom: 12px; }
+.prompt-output { width: 100%; min-height: 270px; font-size: 13px; line-height: 1.7; }
+.prompt-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.prompt-actions select { flex: 1; min-width: 120px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); }
+
+/* ---------- 页脚 / 提示 / 回顶 ---------- */
+.footer { border-top: 1px solid var(--border); margin-top: 56px; padding: 34px 0 44px; background: var(--surface); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-inner p { font-weight: 700; font-size: 14px; }
+.footer-sub { color: var(--muted); font-weight: 400 !important; font-size: 12px !important; margin-top: 3px; }
+.footer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.toast {
+  position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 200;
+  background: #1b2138; color: #fff; padding: 11px 20px; border-radius: 12px; font-size: 14px;
+  box-shadow: var(--shadow-lg); animation: pop .2s ease; max-width: calc(100vw - 40px); text-align: center;
+}
+[data-theme="dark"] .toast { background: #e9ecff; color: #171b2e; }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.back-top {
+  position: fixed; right: 24px; bottom: 26px; z-index: 40; width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--primary); font-size: 19px;
+  box-shadow: var(--shadow-md); display: none;
+}
+.back-top.show { display: block; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .nav-links { gap: 14px; }
+  .toolbox { grid-template-columns: 1fr; }
+  .toolbox-tabs { flex-direction: row; overflow-x: auto; }
+  .toolbox-tabs button { white-space: nowrap; }
+  .toolbox-panel { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 18px; }
+  .skill-modal-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .nav-links a { display: none; }
+  .brand-name { font-size: 16px; }
+  .hero { padding: 48px 0 38px; }
+  .hero-stats { gap: 28px; }
+  .stat strong { font-size: 23px; }
+  .search-kbd { display: none; }
+  .section-title { font-size: 20px; }
+  .tool-grid, .skill-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-logo">⚡</span>
+      <span class="brand-name">AI <em>工具箱</em></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#tools" class="active">工具库</a>
+      <a href="#skills">AI 技能</a>
+      <a href="#utils">效率工具</a>
+      <a href="#favorites">收藏夹</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="切换深色 / 浅色模式" aria-label="切换主题">🌙</button>
+      <button class="btn btn-primary btn-sm" id="openAddBtn">＋ 录入工具</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-badge">🚀 已收录 <span id="totalCount">0</span> 款工具 · <span id="skillCountTop">0</span> 个 AI 技能</div>
+    <h1 class="hero-title">发现更好用的 <span class="gradient-text">AI 工具</span></h1>
+    <p class="hero-sub">找工具、用技能、做整理。把常用的 AI 能力集中在一个页面，打开就能用。</p>
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="searchInput" placeholder="搜索 AI 工具，如：写作、绘画、ChatGPT…" autocomplete="off" />
+      <span class="search-kbd">/ 聚焦</span>
+    </div>
+    <div class="hot-tags">
+      <span>热门搜索：</span>
+      <button data-q="对话">对话助手</button>
+      <button data-q="写作">写作翻译</button>
+      <button data-q="绘画">绘画设计</button>
+      <button data-q="代码">代码开发</button>
+      <button data-q="视频">视频创作</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong id="statTools">0</strong><span>收录工具</span></div>
+      <div class="stat"><strong id="statCategories">0</strong><span>工具分类</span></div>
+      <div class="stat"><strong id="statSkills">0</strong><span>AI 技能</span></div>
+      <div class="stat"><strong id="statFavorites">0</strong><span>我的收藏</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- 工具库 -->
+  <section id="tools">
+    <div class="section" id="categories">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Tool Library</div>
+          <h2 class="section-title">按分类浏览</h2>
+        </div>
+        <div class="view-filters" id="viewFilters">
+          <button data-view="all" class="active">全部</button>
+          <button data-view="recommend">只看推荐</button>
+          <button data-view="favorites">只看收藏 ⭐</button>
+        </div>
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Discover</div>
+          <h2 class="section-title"><span id="listTitle">全部工具</span> <span class="count-badge" id="shownCount">0</span></h2>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="clearFilters">重置筛选</button>
+      </div>
+      <div class="tool-grid" id="toolGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <p>😕 没有找到匹配的工具</p>
+        <p>换个关键词试试，或录入一个你常用的 AI 工具。</p>
+        <button class="btn btn-primary" id="emptyAddBtn">＋ 录入工具</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 技能 -->
+  <section class="skills-section section" id="skills">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Ready-to-use Prompts</div>
+        <h2 class="section-title">AI 实用技能</h2>
+        <p class="section-desc">选一个场景，填入关键信息，一键生成可直接复制使用的提示词。</p>
+      </div>
+      <span class="count-badge" id="skillCount">0 个技能</span>
+    </div>
+    <div class="skill-grid" id="skillGrid"></div>
+  </section>
+
+  <!-- 效率工具箱 -->
+  <section class="utils-section section" id="utils">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Local Utilities</div>
+        <h2 class="section-title">本地效率工具箱</h2>
+        <p class="section-desc">所有操作都在浏览器本地完成，内容不会上传到任何服务器。</p>
+      </div>
+    </div>
+    <div class="toolbox">
+      <div class="toolbox-tabs" id="utilTabs">
+        <button data-tab="text" class="active">✍️ 文本排版</button>
+        <button data-tab="json">🧩 JSON 格式化</button>
+        <button data-tab="base64">🔐 Base64 编解码</button>
+        <button data-tab="time">🕒 时间戳转换</button>
+        <button data-tab="pwd">🎲 密码生成器</button>
+        <button data-tab="pomodoro">🍅 番茄钟</button>
+      </div>
+
+      <div class="toolbox-panel">
+        <!-- 文本排版 -->
+        <div class="util-panel" data-panel="text">
+          <div class="panel-head"><div class="panel-title">文本排版与统计</div><span class="panel-hint">中英文空格、空行、重复行一键整理</span></div>
+          <textarea class="tool-textarea" id="textInput" placeholder="在这里粘贴或输入文本…"></textarea>
+          <div class="tool-btn-row">
+            <button class="btn btn-primary btn-sm" data-textact="space">中英文加空格</button>
+            <button class="btn btn-outline btn-sm" data-textact="blank">清理多余空行</button>
+            <button class="btn btn-outline btn-sm" data-textact="dedupe">去除重复行</button>
+            <button class="btn btn-ghost btn-sm" data-textact="copy">复制结果</button>
+          </div>
+          <div class="tool-result" id="textResult">统计结果会显示在这里。</div>
+          <div class="stat-strip" id="textStats" style="margin-top:12px"></div>
+        </div>
+
+        <!-- JSON -->
+        <div class="util-panel" data-panel="json" hidden>
+          <div class="panel-head"><div class="panel-title">JSON 格式化与校验</div><span class="panel-hint">支持美化输出与压缩</span></div>
+          <textarea class="tool-textarea" id="jsonInput" placeholder='在这里粘贴 JSON，例如：{"name":"AI工具箱","count":40}'></textarea>
+          <div class="tool-btn-row">
+            <button class="btn btn-primary btn-sm" data-jsonact="format">格式化（缩进 2）</button>
+            <button class="btn btn-outline btn-sm" data-jsonact="minify">压缩为一行</button>
+            <button class="btn btn-ghost btn-sm" data-jsonact="copy">复制结果</button>
+          </div>
+          <div class="tool-result" id="jsonResult">结果会显示在这里。</div>
+        </div>
+
+        <!-- Base64 -->
+        <div class="util-panel" data-panel="base64" hidden>
+          <div class="panel-head"><div class="panel-title">Base64 编解码</div><span class="panel-hint">中文等多字节字符安全处理</span></div>
+          <textarea class="tool-textarea" id="b64Input" placeholder="输入原文或 Base64 字符串…"></textarea>
+          <div class="tool-btn-row">
+            <button class="btn btn-primary btn-sm" data-b64act="encode">编码</button>
+            <button class="btn btn-outline btn-sm" data-b64act="decode">解码</button>
+            <button class="btn btn-ghost btn-sm" data-b64act="copy">复制结果</button>
+          </div>
+          <div class="tool-result" id="b64Result">结果会显示在这里。</div>
+        </div>
+
+        <!-- 时间 -->
+        <div class="util-panel" data-panel="time" hidden>
+          <div class="panel-head"><div class="panel-title">时间戳 ↔ 日期</div><span class="panel-hint">本地时区，毫秒 / 秒自动识别</span></div>
+          <div class="field-inline" style="margin-bottom:12px">
+            <input type="datetime-local" id="dateInput" />
+            <button class="btn btn-primary btn-sm" id="dateToTs">日期 → 时间戳</button>
+            <button class="btn btn-outline btn-sm" id="nowBtn">填入当前时间</button>
+          </div>
+          <div class="field-inline">
+            <input type="text" id="tsInput" placeholder="输入 10 位或 13 位时间戳" style="min-width:220px" />
+            <button class="btn btn-primary btn-sm" id="tsToDate">时间戳 → 日期</button>
+          </div>
+          <div class="tool-result" id="timeResult">结果会显示在这里。</div>
+        </div>
+
+        <!-- 密码 -->
+        <div class="util-panel" data-panel="pwd" hidden>
+          <div class="panel-head"><div class="panel-title">随机密码生成器</div><span class="panel-hint">使用浏览器加密级随机数</span></div>
+          <div class="field-inline" style="margin-bottom:14px">
+            <label>长度 <input type="number" id="pwdLen" value="16" min="6" max="64" style="width:76px" /></label>
+            <div class="opt-row">
+              <label><input type="checkbox" id="pwdUpper" checked /> 大写</label>
+              <label><input type="checkbox" id="pwdLower" checked /> 小写</label>
+              <label><input type="checkbox" id="pwdNum" checked /> 数字</label>
+              <label><input type="checkbox" id="pwdSym" checked /> 符号</label>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="pwdGen">生成密码</button>
+          <div class="tool-result pwd-output" id="pwdResult">点击生成密码</div>
+          <div class="pwd-strength"><i id="pwdBar"></i></div>
+        </div>
+
+        <!-- 番茄钟 -->
+        <div class="util-panel" data-panel="pomodoro" hidden>
+          <div class="panel-head"><div class="panel-title">专注番茄钟</div><span class="panel-hint">默认 25 分钟专注 + 结束提示音</span></div>
+          <div class="clock-face" id="clockFace">25:00</div>
+          <div class="field-inline" style="justify-content:center">
+            <label>分钟 <input type="number" id="pomodoroMin" value="25" min="1" max="180" style="width:76px" /></label>
+            <button class="btn btn-primary btn-sm" id="pomodoroStart">开始</button>
+            <button class="btn btn-outline btn-sm" id="pomodoroPause">暂停</button>
+            <button class="btn btn-ghost btn-sm" id="pomodoroReset">重置</button>
+          </div>
+          <p class="panel-hint" style="text-align:center;margin-top:12px">计时结束后会有提示音，并自动恢复页面标题。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 收藏夹 -->
+  <section class="favorites-section section" id="favorites">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">My Collection</div>
+        <h2 class="section-title">我的收藏 <span class="count-badge" id="favCount">0</span></h2>
+        <p class="section-desc">点击工具卡片右下角的 ⭐ 即可收藏，数据保存在本机浏览器。</p>
+      </div>
+    </div>
+    <div class="tool-grid" id="favGrid"></div>
+    <div class="empty-state" id="favEmpty" hidden>
+      <p>还没有收藏任何工具</p>
+      <p>去工具库逛逛，点亮你喜欢的工具吧。</p>
+      <a class="btn btn-primary" href="#tools" style="display:inline-block;text-decoration:none;margin-top:18px">前往工具库</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <p>⚡ AI 工具箱 · 让好用的 AI 触手可及</p>
+      <p class="footer-sub">发现 · 整理 · 分享，所有个人数据仅保存在本地浏览器。</p>
+    </div>
+    <div class="footer-actions">
+      <button class="btn btn-outline btn-sm" id="exportBtn">⬇ 导出数据</button>
+      <button class="btn btn-outline btn-sm" id="importBtn">⬆ 导入数据</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden />
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<!-- 录入工具弹窗 -->
+<div class="modal-overlay" id="modal" hidden>
+  <div class="modal">
+    <div class="modal-head"><h3>录入 AI 工具</h3><button class="modal-close" id="closeModal" aria-label="关闭">✕</button></div>
+    <form id="toolForm" novalidate>
+      <div class="form-row"><label for="fName">工具名称 <span class="req">*</span></label><input type="text" id="fName" placeholder="如：ChatGPT" /></div>
+      <div class="form-row"><label for="fUrl">官网链接 <span class="req">*</span></label><input type="url" id="fUrl" placeholder="https://example.com" /></div>
+      <div class="form-row"><label for="fCategory">分类 <span class="req">*</span></label><select id="fCategory"></select></div>
+      <div class="form-row"><label for="fIcon">图标（表情符号，可选）</label><input type="text" id="fIcon" placeholder="如：🤖" maxlength="8" /></div>
+      <div class="form-row"><label for="fDesc">简介</label><textarea id="fDesc" rows="3" placeholder="一句话介绍这个 AI 工具…"></textarea></div>
+      <p class="form-err" id="formErr" hidden></p>
+      <div class="form-actions"><button type="button" class="btn btn-outline" id="cancelBtn">取消</button><button type="submit" class="btn btn-primary">提交收录</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div class="modal-overlay" id="deleteModal" hidden>
+  <div class="modal modal-sm">
+    <div class="modal-head"><h3>删除工具</h3></div>
+    <p class="modal-body">确定要删除「<span id="delName"></span>」吗？删除后不可恢复。</p>
+    <div class="form-actions"><button class="btn btn-outline" id="cancelDelete">取消</button><button class="btn btn-danger" id="confirmDelete">确认删除</button></div>
+  </div>
+</div>
+
+<!-- AI 技能弹窗 -->
+<div class="modal-overlay" id="skillModal" hidden>
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <div><h3 id="skillModalTitle">AI 技能</h3><p class="panel-hint" id="skillModalDesc"></p></div>
+      <button class="modal-close" id="closeSkillModal" aria-label="关闭">✕</button>
+    </div>
+    <div class="skill-modal-grid">
+      <div>
+        <h4>① 填写你的信息</h4>
+        <div id="skillFields"></div>
+        <button class="btn btn-primary btn-block" id="genPromptBtn">✨ 生成提示词</button>
+      </div>
+      <div>
+        <h4>② 复制并使用</h4>
+        <textarea class="tool-textarea prompt-output" id="promptOutput" placeholder="点击「生成提示词」后，内容会显示在这里，可直接编辑。"></textarea>
+        <div class="prompt-actions">
+          <button class="btn btn-primary btn-sm" id="copyPromptBtn">📋 复制提示词</button>
+          <select id="openWithSelect" aria-label="选择要打开的 AI 工具"></select>
+          <button class="btn btn-outline btn-sm" id="openWithBtn">复制并前往 ↗</button>
+        </div>
+        <p class="panel-hint" style="margin-top:10px">提示：复制后粘贴到任意 AI 助手即可使用；部分助手支持自动读取剪贴板。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ==================== 数据 ==================== */
+const CATEGORIES = [
+  { id: "chat", name: "对话助手", icon: "💬" },
+  { id: "writing", name: "写作翻译", icon: "✍️" },
+  { id: "image", name: "绘画设计", icon: "🎨" },
+  { id: "code", name: "代码开发", icon: "💻" },
+  { id: "video", name: "视频创作", icon: "🎬" },
+  { id: "audio", name: "音频音乐", icon: "🎵" },
+  { id: "office", name: "办公效率", icon: "🧰" },
+  { id: "study", name: "学习教育", icon: "📚" }
+];
+
+const BUILTIN_TOOLS = [
+  { name: "ChatGPT", url: "https://chat.openai.com", cat: "chat", icon: "🤖", desc: "OpenAI 推出的对话式 AI，集写作、编程、问答、分析于一体，是全球最流行的通用助手。", recommend: true },
+  { name: "Claude", url: "https://claude.ai", cat: "chat", icon: "🧠", desc: "Anthropic 出品的长上下文智能助手，擅长深度写作与复杂推理，对话体验自然流畅。", recommend: true },
+  { name: "Gemini", url: "https://gemini.google.com", cat: "chat", icon: "✨", desc: "Google 的多模态 AI 助手，原生整合搜索与 Google 生态，支持多模态理解。", recommend: false },
+  { name: "Kimi", url: "https://kimi.moonshot.cn", cat: "chat", icon: "🚀", desc: "国内长文本对话助手，支持超长上下文阅读与文件解析，适合资料整理与长文分析。", recommend: true },
+  { name: "豆包", url: "https://www.doubao.com", cat: "chat", icon: "🧡", desc: "字节跳动推出的智能助手，免费易用，覆盖日常问答、写作、翻译等多种场景。", recommend: false },
+  { name: "通义千问", url: "https://tongyi.aliyun.com", cat: "chat", icon: "🌀", desc: "阿里云大模型，能力全面，已深度融入钉钉与办公场景，支持联网与插件。", recommend: false },
+  { name: "Notion AI", url: "https://www.notion.so", cat: "writing", icon: "📝", desc: "Notion 内置的 AI 写作功能，可直接在笔记与文档中生成、润色与总结内容。", recommend: false },
+  { name: "DeepL", url: "https://www.deepl.com", cat: "writing", icon: "🌐", desc: "业界公认最自然的机器翻译工具，支持 30 多种语言，专业文本翻译体验极佳。", recommend: true },
+  { name: "Jasper", url: "https://www.jasper.ai", cat: "writing", icon: "✒️", desc: "面向营销团队的 AI 文案工具，可快速生成广告、博客与社交媒体内容。", recommend: false },
+  { name: "Midjourney", url: "https://www.midjourney.com", cat: "image", icon: "🖼️", desc: "顶尖的 AI 图像生成工具，以极高的画面质量与艺术风格著称，深受设计师喜爱。", recommend: true },
+  { name: "Stable Diffusion", url: "https://stability.ai", cat: "image", icon: "🎇", desc: "开源的文生图模型，可本地部署、自由定制，社区生态庞大。", recommend: false },
+  { name: "DALL·E 3", url: "https://openai.com/dall-e-3", cat: "image", icon: "🖌️", desc: "OpenAI 的图像生成模型，对文字指令理解精准，生成细节丰富。", recommend: false },
+  { name: "可灵 AI", url: "https://kling.kuaishou.com", cat: "image", icon: "🎨", desc: "快手出品的多模态创作平台，支持文生图与图片生成视频。", recommend: false },
+  { name: "GitHub Copilot", url: "https://github.com/features/copilot", cat: "code", icon: "⚡", desc: "GitHub 与 OpenAI 合作的 AI 结对编程助手，在编辑器中实时补全与建议代码。", recommend: true },
+  { name: "Cursor", url: "https://www.cursor.com", cat: "code", icon: "🧩", desc: "AI 原生的代码编辑器，可对话式驱动整个代码库，重构与理解能力出色。", recommend: true },
+  { name: "Claude Code", url: "https://www.anthropic.com/claude-code", cat: "code", icon: "🤖", desc: "Anthropic 推出的终端 AI 编程助手，擅长大型代码库的自动化开发。", recommend: false },
+  { name: "Codeium", url: "https://www.codeium.com", cat: "code", icon: "⌨️", desc: "免费的 AI 代码补全工具，支持多种主流语言与 IDE，上手零成本。", recommend: false },
+  { name: "Sora", url: "https://openai.com/sora", cat: "video", icon: "🎬", desc: "OpenAI 的视频生成模型，可从文字直接生成长时间、高保真的视频片段。", recommend: true },
+  { name: "Runway", url: "https://runwayml.com", cat: "video", icon: "🎞️", desc: "专业的 AI 视频创作平台，提供文生视频、视频编辑、特效合成等一整套工具。", recommend: false },
+  { name: "Suno", url: "https://suno.com", cat: "audio", icon: "🎸", desc: "AI 音乐生成工具，输入歌词和风格即可生成带人声的完整歌曲。", recommend: true },
+  { name: "ElevenLabs", url: "https://elevenlabs.io", cat: "audio", icon: "🔊", desc: "超高拟真的 AI 语音合成工具，支持多种语言与情感语调，用于配音与有声内容。", recommend: false },
+  { name: "Gamma", url: "https://gamma.app", cat: "office", icon: "📊", desc: "AI 驱动的演示文稿生成工具，输入大纲即可快速生成美观的幻灯片与文档。", recommend: true },
+  { name: "Zapier AI", url: "https://zapier.com", cat: "office", icon: "🔗", desc: "自动化工作流平台，可与上千款应用联动，用 AI 实现业务流程自动化。", recommend: false },
+  { name: "Mem", url: "https://get.mem.ai", cat: "office", icon: "🗂️", desc: "AI 驱动的个人笔记与知识管理工具，自动整理、检索并关联你的所有笔记。", recommend: false },
+  { name: "Grammarly", url: "https://www.grammarly.com", cat: "study", icon: "✅", desc: "AI 英文写作校对助手，实时检查语法、拼写与语气，提升英文写作质量。", recommend: false },
+  { name: "Quizlet AI", url: "https://quizlet.com", cat: "study", icon: "🎓", desc: "智能学习与记忆工具，支持自动生成卡片与测验，用间隔复习提升学习效率。", recommend: false },
+  { name: "文心一言", url: "https://yiyan.baidu.com", cat: "chat", icon: "🌱", desc: "百度研发的大语言模型，中文理解能力强，已深度整合搜索与智能体生态。", recommend: false },
+  { name: "讯飞星火", url: "https://xinghuo.xfyun.cn", cat: "chat", icon: "🔥", desc: "科大讯飞大模型，中文语音与多轮对话见长，支持联网搜索与多模态。", recommend: false },
+  { name: "智谱清言", url: "https://chatglm.cn", cat: "chat", icon: "💎", desc: "清华系智谱 AI 的对话助手，基于 GLM 模型，支持代码解释与工具调用。", recommend: false },
+  { name: "秘塔写作猫", url: "https://xiezuocat.com", cat: "writing", icon: "🐱", desc: "中文写作校对与润色工具，可检查错别字、语法与语病，提升中文文笔。", recommend: false },
+  { name: "Copy.ai", url: "https://www.copy.ai", cat: "writing", icon: "🖱️", desc: "通用 AI 营销文案生成器，快速产出标题、邮件、社交媒体与销售话术。", recommend: false },
+  { name: "文心一格", url: "https://yige.baidu.com", cat: "image", icon: "🌅", desc: "百度文心大模型的 AI 绘画平台，中文文生图创作自然，支持多风格多尺寸。", recommend: false },
+  { name: "Leonardo AI", url: "https://leonardo.ai", cat: "image", icon: "🎯", desc: "专业级 AI 绘图平台，提供丰富模型与精细控制，适合游戏与插画资产制作。", recommend: false },
+  { name: "即梦 AI", url: "https://jimeng.jianying.com", cat: "image", icon: "🌈", desc: "字节跳动多模态创作工具，文生图与图生视频，界面简洁易上手。", recommend: false },
+  { name: "Replit", url: "https://replit.com", cat: "code", icon: "🖨️", desc: "云端 AI 开发环境，用自然语言即可搭建、部署应用，适合快速原型验证。", recommend: false },
+  { name: "Tabnine", url: "https://www.tabnine.com", cat: "code", icon: "🧬", desc: "注重隐私的 AI 代码补全助手，企业可本地部署，支持主流 IDE。", recommend: false },
+  { name: "Pika", url: "https://pika.art", cat: "video", icon: "📽️", desc: "轻量级 AI 视频生成工具，支持文生视频、视频扩展与局部修改，操作直观。", recommend: false },
+  { name: "剪映", url: "https://www.capcut.cn", cat: "video", icon: "✂️", desc: "抖音旗下视频剪辑工具，内置大量 AI 功能：智能抠像、字幕、脚本成片。", recommend: false },
+  { name: "Udio", url: "https://www.udio.com", cat: "audio", icon: "🎹", desc: "AI 音乐生成平台，可生成带人声的高质量歌曲，适合音乐创作者快速试听。", recommend: false },
+  { name: "飞书智能伙伴", url: "https://www.feishu.cn", cat: "office", icon: "🛫", desc: "飞书内置的 AI 助手，可在文档、表格、会议中自动总结、写作与提炼重点。", recommend: false }
+];
+
+/* 每个技能 = 若干输入字段 + 一个提示词生成函数 */
+const SKILLS = [
+  {
+    id: "title", icon: "🔥", title: "爆款标题生成", tags: ["新媒体", "文案"],
+    desc: "给一个主题，批量产出带钩子的标题，适合公众号、小红书、视频号。",
+    fields: [
+      { key: "topic", label: "内容主题", placeholder: "例如：AI 工具如何提升工作效率", required: true },
+      { key: "platform", label: "发布平台", placeholder: "例如：小红书 / 公众号 / 抖音", value: "小红书" },
+      { key: "count", label: "生成数量", placeholder: "例如：8", value: "8" }
+    ],
+    build: v => `你是资深新媒体运营，请围绕主题「${v.topic}」生成 ${v.count || 8} 个${v.platform || "小红书"}爆款标题。\n要求：\n1. 使用悬念、数字、对比或痛点式钩子；\n2. 每条不超过 25 个字，口语化、有画面感；\n3. 避免夸张虚假宣传；\n4. 按吸引力从高到低排序，并简短说明每条的吸引点。`
+  },
+  {
+    id: "email", icon: "📧", title: "高情商邮件润色", tags: ["职场", "沟通"],
+    desc: "把生硬的邮件改写得得体、清晰、有分寸，减少来回沟通。",
+    fields: [
+      { key: "raw", label: "原始内容", type: "textarea", placeholder: "粘贴你写好的邮件草稿…", required: true },
+      { key: "scene", label: "沟通场景", placeholder: "例如：催进度 / 拒绝邀请 / 汇报延期", value: "工作沟通" },
+      { key: "tone", label: "期望语气", placeholder: "例如：礼貌坚定、简洁友好", value: "礼貌、专业、简洁" }
+    ],
+    build: v => `请帮我润色下面这封邮件，沟通场景是：${v.scene || "工作沟通"}，期望语气：${v.tone || "礼貌、专业、简洁"}。\n要求：\n1. 先给出润色后的完整邮件（含主题、称呼、正文、结尾）；\n2. 再列出 3 处关键修改及原因；\n3. 不编造原始内容中没有的事实。\n\n原始内容：\n${v.raw}`
+  },
+  {
+    id: "summary", icon: "📄", title: "长文一键摘要", tags: ["阅读", "整理"],
+    desc: "把长文章、会议记录压缩成结构化要点，快速抓住重点。",
+    fields: [
+      { key: "text", label: "需要摘要的文本", type: "textarea", placeholder: "粘贴文章或会议记录…", required: true },
+      { key: "points", label: "要点数量", placeholder: "例如：5", value: "5" },
+      { key: "audience", label: "摘要给谁看", placeholder: "例如：部门负责人 / 客户", value: "团队同事" }
+    ],
+    build: v => `请把下面的内容整理给${v.audience || "团队同事"}看，输出 ${v.points || 5} 条核心要点。\n要求：先给一句话总述，再列要点；每条包含「结论 + 关键依据」；保留原文中的重要数字、时间和专有名词；不添加原文没有的信息。\n\n原文：\n${v.text}`
+  },
+  {
+    id: "weekly", icon: "🗓️", title: "AI 周报助手", tags: ["职场", "汇报"],
+    desc: "把零散的工作记录变成结构清晰、有成果感的周报。",
+    fields: [
+      { key: "work", label: "本周工作记录", type: "textarea", placeholder: "例如：完成了登录页改版；修复 3 个线上问题…", required: true },
+      { key: "role", label: "你的岗位", placeholder: "例如：产品经理 / 前端开发", value: "产品运营" },
+      { key: "style", label: "汇报风格", placeholder: "例如：简洁数据导向", value: "简洁、结果导向" }
+    ],
+    build: v => `你是我的工作助理。我的岗位是${v.role || "产品运营"}，请根据以下零散记录写一份本周周报，风格${v.style || "简洁、结果导向"}。\n结构：本周完成 / 关键成果与数据 / 遇到的问题 / 下周计划 / 需要的支持。\n要求：把事项转化成成果表述；不虚构数据，缺失数据处用「待补充」标注。\n\n工作记录：\n${v.work}`
+  },
+  {
+    id: "notes", icon: "🧠", title: "学习笔记生成器", tags: ["学习", "知识"],
+    desc: "把一段知识材料整理成「解释 + 例子 + 自测题」的学习笔记。",
+    fields: [
+      { key: "topic", label: "学习主题 / 材料", type: "textarea", placeholder: "粘贴知识点或你想学的内容…", required: true },
+      { key: "level", label: "学习基础", placeholder: "例如：零基础 / 有一定了解", value: "零基础" }
+    ],
+    build: v => `请把以下内容整理成适合${v.level || "零基础"}学习者的笔记。\n输出结构：① 一句话解释 ② 核心概念（最多 5 个，用通俗类比）③ 一个生活化例子 ④ 5 道自测题（附答案）⑤ 常见误区。\n\n内容：\n${v.topic}`
+  },
+  {
+    id: "code", icon: "💻", title: "代码审查官", tags: ["编程", "质量"],
+    desc: "从正确性、可读性、性能和安全四个角度审查代码。",
+    fields: [
+      { key: "lang", label: "编程语言", placeholder: "例如：JavaScript / Python", value: "JavaScript" },
+      { key: "code", label: "代码内容", type: "textarea", placeholder: "粘贴需要审查的代码…", required: true }
+    ],
+    build: v => `请以资深工程师身份审查以下 ${v.lang || "JavaScript"} 代码。\n按四个维度输出：1) 正确性与潜在 Bug 2) 可读性与可维护性 3) 性能问题 4) 安全风险。\n每个问题注明位置、原因和修复建议，并给出优化后的完整代码。不要无端重写逻辑。\n\n代码：\n${v.code}`
+  },
+  {
+    id: "image", icon: "🎨", title: "绘图提示词生成", tags: ["绘画", "提示词"],
+    desc: "把一句模糊的画面想法扩展成专业级 AI 绘图提示词。",
+    fields: [
+      { key: "idea", label: "画面想法", placeholder: "例如：一只在雨夜街头等车的猫", required: true },
+      { key: "style", label: "风格偏好", placeholder: "例如：电影感、赛博朋克、水彩", value: "电影感写实" },
+      { key: "ratio", label: "画面比例", placeholder: "例如：16:9", value: "16:9" }
+    ],
+    build: v => `请根据我的想法生成一条中文 AI 绘图提示词，并附一条对应的英文提示词。\n画面想法：${v.idea}\n风格：${v.style || "电影感写实"}\n比例：${v.ratio || "16:9"}\n提示词需包含：主体、环境、光线、镜头、色调、细节质感；另给出 3 条负面提示词。`
+  },
+  {
+    id: "speech", icon: "🎤", title: "演讲稿 / 自我介绍", tags: ["表达", "演讲"],
+    desc: "按场合和时长生成有节奏的演讲稿或自我介绍。",
+    fields: [
+      { key: "scene", label: "使用场合", placeholder: "例如：新人入职自我介绍 / 项目汇报", required: true },
+      { key: "minutes", label: "时长（分钟）", placeholder: "例如：3", value: "3" },
+      { key: "points", label: "必须包含的内容", placeholder: "例如：姓名、岗位、一个亮点项目", value: "" }
+    ],
+    build: v => `请为以下场合写一份 ${v.minutes || 3} 分钟的演讲稿，语言自然、有节奏，避免空话套话。\n场合：${v.scene}\n必须包含：${v.points || "由你自行安排合理结构"}\n输出：完整讲稿 + 每段的时长建议 + 3 条现场表达提示。`
+  },
+  {
+    id: "topic", icon: "🔍", title: "选题策划助手", tags: ["内容", "策划"],
+    desc: "围绕领域和受众批量产出可落地的内容选题。",
+    fields: [
+      { key: "field", label: "内容领域", placeholder: "例如：职场效率", required: true },
+      { key: "audience", label: "目标受众", placeholder: "例如：工作 3 年内的职场人", value: "普通职场人" },
+      { key: "count", label: "选题数量", placeholder: "例如：10", value: "10" }
+    ],
+    build: v => `你是内容策划，请围绕「${v.field}」为「${v.audience || "普通职场人"}」策划 ${v.count || 10} 个选题。\n每条包含：标题、核心痛点、内容大纲（3 点）、适合的平台。\n要求：选题具体问题化，避免大而空；至少 3 条结合当下常见场景。`
+  },
+  {
+    id: "mindmap", icon: "🧩", title: "思维导图大纲", tags: ["整理", "结构"],
+    desc: "把一个主题拆成层级清晰的思维导图大纲。",
+    fields: [
+      { key: "topic", label: "中心主题", placeholder: "例如：如何搭建个人知识库", required: true },
+      { key: "depth", label: "层级深度", placeholder: "例如：3", value: "3" }
+    ],
+    build: v => `请以「${v.topic}」为中心主题，生成 ${v.depth || 3} 层思维导图大纲。\n用缩进表示层级，每个分支 3~5 个子节点，节点文字简短（不超过 12 字）。\n最后给出一句总结，说明这套结构的使用建议。`
+  },
+  {
+    id: "service", icon: "💬", title: "客服话术生成", tags: ["客服", "沟通"],
+    desc: "针对客户问题生成礼貌、专业、能推进解决的话术。",
+    fields: [
+      { key: "scene", label: "业务场景", placeholder: "例如：订单延期、退款咨询", required: true },
+      { key: "issue", label: "客户问题", placeholder: "描述客户说了什么…", required: true },
+      { key: "tone", label: "品牌调性", placeholder: "例如：亲切、克制、专业", value: "亲切专业" }
+    ],
+    build: v => `场景：${v.scene}\n客户问题：${v.issue}\n请以${v.tone || "亲切专业"}的调性，给出 3 个版本的回复话术：① 首次回应 ② 需要客户补充信息时 ③ 问题无法马上解决时的安抚。\n要求：先共情再给方案，明确下一步动作与时间，不承诺超出权限的事项。`
+  },
+  {
+    id: "interview", icon: "🎯", title: "面试官模拟", tags: ["求职", "练习"],
+    desc: "模拟真实面试，逐轮提问并给出改进建议。",
+    fields: [
+      { key: "job", label: "目标岗位", placeholder: "例如：产品经理", required: true },
+      { key: "round", label: "面试轮次", placeholder: "例如：一面 / 终面", value: "一面" },
+      { key: "exp", label: "你的背景", placeholder: "例如：3 年运营经验，转岗产品", value: "" }
+    ],
+    build: v => `请扮演${v.round || "一面"}面试官，我应聘的岗位是「${v.job}」，我的背景：${v.exp || "请在提问中先询问我的背景"}。\n规则：每次只提一个问题，等我回答后再继续；先问 5 个专业问题，再问 2 个行为面试题。\n每轮回答后，用「点评 + 更好回答示例」的方式给我反馈，语气严格但友善。`
+  }
+];
+
+const STORAGE = {
+  tools: "ai_tools_user_added",
+  favs: "ai_tools_favorites",
+  theme: "ai_tools_theme"
+};
+
+/* ==================== 状态 ==================== */
+let userTools = loadArray(STORAGE.tools);
+let favorites = loadArray(STORAGE.favs);
+let allTools = [...userTools, ...BUILTIN_TOOLS];
+let currentCategory = "all";
+let currentView = "all";
+let deleteTargetId = null;
+let currentSkill = null;
+let currentUtil = "text";
+
+/* ==================== DOM ==================== */
+const $ = id => document.getElementById(id);
+const els = {
+  grid: $("toolGrid"), favGrid: $("favGrid"), favEmpty: $("favEmpty"), favCount: $("favCount"),
+  search: $("searchInput"), pills: $("categoryPills"), viewFilters: $("viewFilters"),
+  shownCount: $("shownCount"), listTitle: $("listTitle"), emptyState: $("emptyState"),
+  totalCount: $("totalCount"), statTools: $("statTools"), statCategories: $("statCategories"),
+  statSkills: $("statSkills"), statFavorites: $("statFavorites"),
+  skillGrid: $("skillGrid"), skillCount: $("skillCount"), skillCountTop: $("skillCountTop"),
+  modal: $("modal"), deleteModal: $("deleteModal"), skillModal: $("skillModal"),
+  toolForm: $("toolForm"), formErr: $("formErr"), fName: $("fName"), fUrl: $("fUrl"),
+  fCategory: $("fCategory"), fIcon: $("fIcon"), fDesc: $("fDesc"), delName: $("delName"),
+  skillModalTitle: $("skillModalTitle"), skillModalDesc: $("skillModalDesc"),
+  skillFields: $("skillFields"), promptOutput: $("promptOutput"), openWithSelect: $("openWithSelect"),
+  toast: $("toast"), backTop: $("backTop")
+};
+
+/* ==================== 通用工具 ==================== */
+function escapeHtml(str) {
+  return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function catName(id) { const c = CATEGORIES.find(x => x.id === id); return c ? c.name : "其他"; }
+function catIcon(id) { const c = CATEGORIES.find(x => x.id === id); return c ? c.icon : "🔧"; }
+function toolKey(t) { return (t.name || "").toLowerCase() + "|" + (t.url || "").toLowerCase(); }
+function loadArray(key) {
+  try { const v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { showToast("本地存储失败，数据可能不会被保存"); return false; }
+}
+function showToast(msg) {
+  els.toast.textContent = msg; els.toast.hidden = false;
+  clearTimeout(showToast.t); showToast.t = setTimeout(() => { els.toast.hidden = true; }, 2400);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast("已复制到剪贴板"); }
+  catch (e) { showToast("复制失败，请手动选择文本"); }
+  document.body.removeChild(ta);
+}
+function copyText(text) {
+  if (!text) { showToast("暂无可复制的内容"); return; }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast("已复制到剪贴板")).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function openModal(el) { el.hidden = false; document.body.style.overflow = "hidden"; }
+function closeModal(el) { el.hidden = true; document.body.style.overflow = ""; }
+
+/* ==================== 工具库渲染 ==================== */
+function renderPills() {
+  const frag = document.createDocumentFragment();
+  CATEGORIES.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (currentCategory === c.id ? " active" : "");
+    btn.dataset.cat = c.id;
+    btn.innerHTML = `${c.icon} ${escapeHtml(c.name)}`;
+    btn.onclick = () => {
+      currentCategory = currentCategory === c.id ? "all" : c.id;
+      currentView = "all";
+      renderTools();
+    };
+    frag.appendChild(btn);
+  });
+  els.pills.innerHTML = ""; els.pills.appendChild(frag);
+  [...els.viewFilters.children].forEach(b => b.classList.toggle("active", b.dataset.view === currentView));
+}
+
+function visibleTools() {
+  const q = els.search.value.trim().toLowerCase();
+  return allTools.filter(t => {
+    if (currentView === "recommend" && !t.recommend) return false;
+    if (currentView === "favorites" && !favorites.includes(toolKey(t))) return false;
+    if (currentCategory !== "all" && t.cat !== currentCategory) return false;
+    if (!q) return true;
+    return [t.name, t.desc, catName(t.cat), t.url].some(x => String(x || "").toLowerCase().includes(q));
+  });
+}
+
+function toolCardHtml(t) {
+  const key = toolKey(t);
+  const user = t.userAdded === true;
+  const starred = favorites.includes(key);
+  return `<div class="tool-card">
+    <div class="tool-card-top">
+      <div class="tool-icon">${escapeHtml(t.icon || catIcon(t.cat))}</div>
+      <div>
+        <div class="tool-card-title">${escapeHtml(t.name)}
+          ${t.recommend ? '<span class="tool-recommend">推荐</span>' : ""}
+          ${user ? '<span class="tool-new">新增</span>' : ""}
+        </div>
+        <div class="tool-card-cat">${catIcon(t.cat)} ${escapeHtml(catName(t.cat))}</div>
+      </div>
+    </div>
+    <p class="tool-card-desc">${escapeHtml(t.desc || "暂无简介")}</p>
+    <div class="tool-card-actions">
+      <a class="btn-visit" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer">访问工具 →</a>
+      <div class="card-action-group">
+        <button class="mini-btn fav-btn ${starred ? "on" : ""}" data-key="${escapeHtml(key)}" title="${starred ? "取消收藏" : "收藏"}">${starred ? "★" : "☆"}</button>
+        ${user ? `<button class="mini-btn del-btn" data-key="${escapeHtml(key)}" title="删除工具">🗑</button>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderTools() {
+  renderPills();
+  const list = visibleTools();
+  els.shownCount.textContent = list.length;
+  els.listTitle.textContent = currentView === "favorites" ? "我的收藏" : currentView === "recommend" ? "推荐工具" : currentCategory === "all" ? "全部工具" : catName(currentCategory);
+  els.grid.innerHTML = list.map(toolCardHtml).join("");
+  els.emptyState.hidden = list.length > 0;
+
+  const favList = allTools.filter(t => favorites.includes(toolKey(t)));
+  els.favCount.textContent = favList.length;
+  els.favGrid.innerHTML = favList.map(toolCardHtml).join("");
+  els.favEmpty.hidden = favList.length > 0;
+
+  els.totalCount.textContent = allTools.length;
+  els.statTools.textContent = allTools.length;
+  els.statCategories.textContent = CATEGORIES.length;
+  els.statSkills.textContent = SKILLS.length;
+  els.statFavorites.textContent = favList.length;
+  els.skillCount.textContent = SKILLS.length + " 个技能";
+  els.skillCountTop.textContent = SKILLS.length;
+}
+
+/* 收藏 / 删除事件委托 */
+function handleCardClick(e) {
+  const favBtn = e.target.closest(".fav-btn");
+  if (favBtn) {
+    const key = favBtn.dataset.key;
+    if (favorites.includes(key)) {
+      favorites = favorites.filter(k => k !== key);
+      showToast("已取消收藏");
+    } else {
+      favorites.unshift(key);
+      showToast("⭐ 已加入收藏");
+    }
+    save(STORAGE.favs, favorites);
+    renderTools();
+    return;
+  }
+  const delBtn = e.target.closest(".del-btn");
+  if (delBtn) {
+    const t = userTools.find(x => toolKey(x) === delBtn.dataset.key);
+    if (!t) return;
+    deleteTargetId = delBtn.dataset.key;
+    els.delName.textContent = t.name;
+    openModal(els.deleteModal);
+  }
+}
+els.grid.addEventListener("click", handleCardClick);
+els.favGrid.addEventListener("click", handleCardClick);
+
+/* ==================== 录入 / 删除 ==================== */
+function openAddModal() {
+  els.formErr.hidden = true; els.toolForm.reset();
+  openModal(els.modal);
+  setTimeout(() => els.fName.focus(), 50);
+}
+$("openAddBtn").onclick = openAddModal;
+$("emptyAddBtn").onclick = openAddModal;
+$("closeModal").onclick = () => closeModal(els.modal);
+$("cancelBtn").onclick = () => closeModal(els.modal);
+els.modal.addEventListener("click", e => { if (e.target === els.modal) closeModal(els.modal); });
+els.deleteModal.addEventListener("click", e => { if (e.target === els.deleteModal) closeModal(els.deleteModal); });
+$("cancelDelete").onclick = () => { closeModal(els.deleteModal); deleteTargetId = null; };
+
+CATEGORIES.forEach(c => {
+  const opt = document.createElement("option");
+  opt.value = c.id; opt.textContent = c.icon + " " + c.name;
+  els.fCategory.appendChild(opt);
+});
+
+els.toolForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = els.fName.value.trim();
+  let url = els.fUrl.value.trim();
+  const cat = els.fCategory.value;
+  const icon = els.fIcon.value.trim() || catIcon(cat);
+  const desc = els.fDesc.value.trim();
+  const fail = msg => { els.formErr.textContent = msg; els.formErr.hidden = false; };
+  els.formErr.hidden = true;
+  if (!name) return fail("请填写工具名称");
+  if (!url) return fail("请填写官网链接");
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  try { new URL(url); } catch (err) { return fail("官网链接格式不正确"); }
+  const tool = { name, url, cat, icon, desc: desc || "暂无简介", recommend: false, userAdded: true, addedAt: Date.now() };
+  if (allTools.some(t => toolKey(t) === toolKey(tool))) return fail("该工具已收录过，请勿重复添加");
+  userTools.unshift(tool);
+  save(STORAGE.tools, userTools);
+  allTools = [...userTools, ...BUILTIN_TOOLS];
+  currentCategory = "all"; currentView = "all"; els.search.value = "";
+  renderTools(); closeModal(els.modal);
+  showToast("✅ 已成功收录「" + name + "」");
+});
+
+$("confirmDelete").onclick = () => {
+  if (!deleteTargetId) return;
+  const idx = userTools.findIndex(t => toolKey(t) === deleteTargetId);
+  if (idx > -1) {
+    const removed = userTools.splice(idx, 1)[0];
+    favorites = favorites.filter(k => k !== toolKey(removed));
+    save(STORAGE.tools, userTools); save(STORAGE.favs, favorites);
+    allTools = [...userTools, ...BUILTIN_TOOLS];
+    renderTools(); showToast("🗑 已删除「" + removed.name + "」");
+  }
+  closeModal(els.deleteModal); deleteTargetId = null;
+};
+
+/* ==================== 搜索 / 筛选 / 主题 ==================== */
+els.search.addEventListener("input", renderTools);
+document.querySelectorAll(".hot-tags button").forEach(b => {
+  b.onclick = () => {
+    els.search.value = b.dataset.q;
+    currentCategory = "all"; currentView = "all";
+    renderTools();
+    document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
+  };
+});
+els.viewFilters.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-view]");
+  if (!btn) return;
+  currentView = btn.dataset.view;
+  currentCategory = "all";
+  renderTools();
+});
+$("clearFilters").onclick = () => {
+  currentCategory = "all"; currentView = "all"; els.search.value = "";
+  renderTools(); showToast("已重置全部筛选");
+};
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem(STORAGE.theme, theme); } catch (e) {}
+}
+$("themeBtn").onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* ==================== AI 技能 ==================== */
+function renderSkills() {
+  els.skillGrid.innerHTML = SKILLS.map(s => `<div class="skill-card">
+    <div class="skill-icon">${s.icon}</div>
+    <div class="skill-title">${escapeHtml(s.title)}</div>
+    <p class="skill-desc">${escapeHtml(s.desc)}</p>
+    <div class="skill-tags">${s.tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</div>
+    <button class="skill-use" data-skill="${s.id}">使用此技能 →</button>
+  </div>`).join("");
+}
+function openSkill(id) {
+  const s = SKILLS.find(x => x.id === id);
+  if (!s) return;
+  currentSkill = s;
+  els.skillModalTitle.textContent = s.icon + " " + s.title;
+  els.skillModalDesc.textContent = s.desc;
+  els.skillFields.innerHTML = s.fields.map(f => `<div class="form-row">
+    <label>${escapeHtml(f.label)}${f.required ? ' <span class="req">*</span>' : ""}</label>
+    ${f.type === "textarea"
+      ? `<textarea data-field="${f.key}" rows="3" placeholder="${escapeHtml(f.placeholder || "")}"></textarea>`
+      : `<input data-field="${f.key}" type="text" value="${escapeHtml(f.value || "")}" placeholder="${escapeHtml(f.placeholder || "")}" />`}
+  </div>`).join("");
+  els.promptOutput.value = "";
+  openModal(els.skillModal);
+}
+els.skillGrid.addEventListener("click", e => {
+  const btn = e.target.closest("[data-skill]");
+  if (btn) openSkill(btn.dataset.skill);
+});
+$("closeSkillModal").onclick = () => closeModal(els.skillModal);
+els.skillModal.addEventListener("click", e => { if (e.target === els.skillModal) closeModal(els.skillModal); });
+
+/* 复制并前往的下拉选项 */
+["ChatGPT", "Claude", "Kimi", "豆包", "通义千问", "文心一言"].forEach(name => {
+  const t = BUILTIN_TOOLS.find(x => x.name === name);
+  if (!t) return;
+  const opt = document.createElement("option");
+  opt.value = t.url; opt.textContent = t.name;
+  els.openWithSelect.appendChild(opt);
+});
+
+$("genPromptBtn").onclick = () => {
+  if (!currentSkill) return;
+  const values = {};
+  let missing = null;
+  els.skillFields.querySelectorAll("[data-field]").forEach(input => {
+    values[input.dataset.field] = input.value.trim();
+    if (input.closest(".form-row").querySelector(".req") && !input.value.trim() && !missing) {
+      missing = input.closest(".form-row").querySelector("label").textContent.replace("*", "").trim();
+    }
+  });
+  if (missing) { showToast("请填写：" + missing); return; }
+  els.promptOutput.value = currentSkill.build(values);
+  showToast("✨ 提示词已生成，可继续编辑");
+};
+$("copyPromptBtn").onclick = () => copyText(els.promptOutput.value);
+$("openWithBtn").onclick = () => {
+  if (!els.promptOutput.value.trim()) { showToast("请先生成提示词"); return; }
+  copyText(els.promptOutput.value);
+  window.open(els.openWithSelect.value || "https://chat.openai.com", "_blank", "noopener");
+  showToast("已复制提示词，请在新页面粘贴使用");
+};
+
+/* ==================== 本地效率工具 ==================== */
+$("utilTabs").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-tab]");
+  if (!btn) return;
+  currentUtil = btn.dataset.tab;
+  document.querySelectorAll("#utilTabs button").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".util-panel").forEach(p => { p.hidden = p.dataset.panel !== currentUtil; });
+});
+
+/* 文本排版 */
+const textInput = $("textInput"), textResult = $("textResult"), textStats = $("textStats");
+function updateTextStats() {
+  const v = textInput.value;
+  const chars = v.length;
+  const noSpace = v.replace(/\s/g, "").length;
+  const lines = v ? v.split(/\r?\n/).filter(x => x.trim()).length : 0;
+  const paras = v ? v.split(/\n\s*\n/).filter(x => x.trim()).length : 0;
+  const mins = Math.max(1, Math.ceil(noSpace / 400));
+  textStats.innerHTML = `字数（不含空格）<b>${noSpace}</b> · 字符数 <b>${chars}</b> · 有效行 <b>${lines}</b> · 段落 <b>${paras}</b> · 预计阅读 <b>${mins}</b> 分钟`;
+}
+textInput.addEventListener("input", updateTextStats);
+document.querySelectorAll("[data-textact]").forEach(btn => {
+  btn.onclick = () => {
+    const act = btn.dataset.textact;
+    let v = textInput.value;
+    if (act === "space") v = v.replace(/([\u4e00-\u9fa5])([A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9])([\u4e00-\u9fa5])/g, "$1 $2");
+    if (act === "blank") v = v.split(/\r?\n/).map(x => x.replace(/[ \t]+/g, " ")).filter((x, i, arr) => x.trim() || (i > 0 && arr[i - 1].trim())).join("\n").trim();
+    if (act === "dedupe") {
+      const seen = new Set();
+      v = v.split(/\r?\n/).filter(line => { const k = line.trim(); if (!k || seen.has(k)) return false; seen.add(k); return true; }).join("\n");
+    }
+    if (act === "copy") return copyText(v);
+    textInput.value = v; textResult.textContent = "处理完成，结果已写回输入框。"; updateTextStats();
+  };
+});
+
+/* JSON */
+const jsonInput = $("jsonInput"), jsonResult = $("jsonResult");
+document.querySelectorAll("[data-jsonact]").forEach(btn => {
+  btn.onclick = () => {
+    const act = btn.dataset.jsonact;
+    if (act === "copy") return copyText(jsonResult.textContent);
+    try {
+      const obj = JSON.parse(jsonInput.value);
+      jsonResult.classList.remove("error");
+      jsonResult.textContent = act === "minify" ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+      showToast("✅ JSON 格式正确");
+    } catch (err) {
+      jsonResult.classList.add("error");
+      jsonResult.textContent = "❌ JSON 解析失败：" + err.message;
+    }
+  };
+});
+
+/* Base64 */
+const b64Input = $("b64Input"), b64Result = $("b64Result");
+document.querySelectorAll("[data-b64act]").forEach(btn => {
+  btn.onclick = () => {
+    const act = btn.dataset.b64act;
+    if (act === "copy") return copyText(b64Result.textContent);
+    const v = b64Input.value;
+    if (!v) { showToast("请先输入内容"); return; }
+    try {
+      if (act === "encode") {
+        const bytes = new TextEncoder().encode(v);
+        let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); });
+        b64Result.textContent = btoa(bin);
+      } else {
+        const bin = atob(v.replace(/\s/g, ""));
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        b64Result.textContent = new TextDecoder().decode(bytes);
+      }
+      b64Result.classList.remove("error");
+    } catch (err) {
+      b64Result.classList.add("error");
+      b64Result.textContent = "❌ 处理失败，请检查输入内容：" + err.message;
+    }
+  };
+});
+
+/* 时间转换 */
+const timeResult = $("timeResult");
+function setTimeResult(text) { timeResult.textContent = text; timeResult.classList.remove("error"); }
+$("dateToTs").onclick = () => {
+  const v = $("dateInput").value;
+  if (!v) { showToast("请先选择日期时间"); return; }
+  const ts = new Date(v).getTime();
+  setTimeResult("毫秒时间戳：" + ts + "\n秒级时间戳：" + Math.floor(ts / 1000));
+};
+$("nowBtn").onclick = () => {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  $("dateInput").value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  setTimeResult("当前毫秒时间戳：" + Date.now());
+};
+$("tsToDate").onclick = () => {
+  const raw = $("tsInput").value.trim();
+  if (!/^\d{10,13}$/.test(raw)) { timeResult.classList.add("error"); timeResult.textContent = "❌ 请输入 10 位或 13 位数字时间戳"; return; }
+  const ts = raw.length === 10 ? Number(raw) * 1000 : Number(raw);
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) { timeResult.classList.add("error"); timeResult.textContent = "❌ 无效的时间戳"; return; }
+  setTimeResult("本地时间：" + d.toLocaleString("zh-CN", { hour12: false }) + "\nISO 格式：" + d.toISOString());
+};
+
+/* 密码生成 */
+$("pwdGen").onclick = () => {
+  const len = Math.min(64, Math.max(6, Number($("pwdLen").value) || 16));
+  let pool = "";
+  if ($("pwdUpper").checked) pool += "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  if ($("pwdLower").checked) pool += "abcdefghijkmnopqrstuvwxyz";
+  if ($("pwdNum").checked) pool += "23456789";
+  if ($("pwdSym").checked) pool += "!@#$%^&*()-_=+[]{}?";
+  if (!pool) { showToast("请至少选择一种字符类型"); return; }
+  const buf = new Uint32Array(len);
+  crypto.getRandomValues(buf);
+  const pwd = Array.from(buf, n => pool[n % pool.length]).join("");
+  $("pwdResult").textContent = pwd;
+  const score = Math.min(100, len * 2 + (pool.length > 60 ? 15 : 0));
+  const bar = $("pwdBar");
+  bar.style.width = score + "%";
+  bar.style.background = score > 70 ? "var(--success)" : score > 45 ? "var(--gold)" : "var(--danger)";
+  showToast("🎲 密码已生成");
+};
+
+/* 番茄钟 */
+const pomodoro = { total: 25 * 60, left: 25 * 60, timer: null };
+function fmtTime(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function renderClock() { $("clockFace").textContent = fmtTime(pomodoro.left); }
+function beep() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    [0, .25, .5].forEach(delay => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = 660; gain.gain.value = .12;
+      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + .18);
+    });
+  } catch (e) {}
+}
+function stopTimer() {
+  if (pomodoro.timer) clearInterval(pomodoro.timer);
+  pomodoro.timer = null;
+  document.title = "AI 工具箱 | 发现工具 · 即用技能 · 效率工具";
+}
+$("pomodoroStart").onclick = () => {
+  if (pomodoro.timer) return;
+  const min = Math.min(180, Math.max(1, Number($("pomodoroMin").value) || 25));
+  pomodoro.total = min * 60;
+  if (pomodoro.left <= 0 || pomodoro.left === pomodoro.total) pomodoro.left = pomodoro.total;
+  renderClock();
+  pomodoro.timer = setInterval(() => {
+    pomodoro.left--;
+    renderClock();
+    document.title = fmtTime(pomodoro.left) + " · 专注中";
+    if (pomodoro.left <= 0) {
+      stopTimer(); beep(); showToast("🍅 番茄钟完成，起来活动一下吧");
+      pomodoro.left = pomodoro.total; renderClock();
+    }
+  }, 1000);
+  showToast("开始专注，" + fmtTime(pomodoro.left) + " 后提醒你");
+};
+$("pomodoroPause").onclick = () => { if (pomodoro.timer) { stopTimer(); showToast("已暂停"); } };
+$("pomodoroReset").onclick = () => {
+  stopTimer();
+  pomodoro.total = Math.min(180, Math.max(1, Number($("pomodoroMin").value) || 25)) * 60;
+  pomodoro.left = pomodoro.total; renderClock(); showToast("计时已重置");
+};
+
+/* ==================== 导入 / 导出 ==================== */
+$("exportBtn").onclick = () => {
+  const data = { app: "AI工具箱", version: 1, exportedAt: new Date().toISOString(), userTools, favorites };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ai-toolbox-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click(); URL.revokeObjectURL(a.href);
+  showToast("⬇ 数据已导出");
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      const incoming = Array.isArray(data.userTools) ? data.userTools : [];
+      const incomingFavs = Array.isArray(data.favorites) ? data.favorites : [];
+      incoming.forEach(t => {
+        if (t && t.name && t.url && !userTools.some(x => toolKey(x) === toolKey(t))) {
+          userTools.push({ ...t, userAdded: true });
+        }
+      });
+      incomingFavs.forEach(k => { if (typeof k === "string" && !favorites.includes(k)) favorites.push(k); });
+      save(STORAGE.tools, userTools); save(STORAGE.favs, favorites);
+      allTools = [...userTools, ...BUILTIN_TOOLS];
+      renderTools(); showToast("✅ 数据导入成功");
+    } catch (err) { showToast("❌ 导入失败：文件格式不正确"); }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+/* ==================== 其他交互 ==================== */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    [els.modal, els.deleteModal, els.skillModal].forEach(m => { if (!m.hidden) closeModal(m); });
+  }
+  if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    e.preventDefault(); els.search.focus(); els.search.select();
+  }
+});
+window.addEventListener("scroll", () => {
+  els.backTop.classList.toggle("show", window.scrollY > 500);
+}, { passive: true });
+els.backTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+const sections = ["tools", "skills", "utils", "favorites"].map(id => document.getElementById(id));
+window.addEventListener("scroll", () => {
+  let active = sections[0];
+  sections.forEach(s => { if (s.getBoundingClientRect().top <= 140) active = s; });
+  document.querySelectorAll(".nav-links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + active.id));
+}, { passive: true });
+
+/* ==================== 初始化 ==================== */
+(function init() {
+  let theme = "light";
+  try { theme = localStorage.getItem(STORAGE.theme) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+  applyTheme(theme);
+  renderSkills();
+  renderTools();
+  updateTextStats();
+  renderClock();
+})();
+</script>
+</body>
+</html>
